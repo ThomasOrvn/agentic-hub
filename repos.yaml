@@ -1,0 +1,6 @@
+repos:
+  - name: listing-naissance
+    url: ThomasOrvn/listing-naissance
+    description: App liste cadeaux naissance (React/FastAPI?)
+    roles: [frontend-dev, backend-dev, ux-designer, qa-test, devops, project-manager]
+    
