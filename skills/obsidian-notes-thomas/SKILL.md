@@ -32,16 +32,21 @@ Ce skill complète le skill intégré `obsidian` (outils `read_file`, `write_fil
 - Créer, résumer ou classer une note Obsidian (veille, vidéo, article, papier, échange technique).
 - Capturer une connaissance dans le second brain.
 
-## Confidentialité
+## Confidentialité — non négociable
 
-Ne jamais lire, recopier, résumer ni envoyer au modèle un contenu personnel ou privé. Travailler uniquement dans les dossiers de connaissance autorisés. Ne pas inventer de faits, de chiffres ou de mesures.
+Ne jamais lire, recopier, résumer ni envoyer au modèle un contenu personnel ou privé. Rester dans les dossiers de connaissance autorisés.
+
+- Travailler **uniquement** dans `20 Knowledge/` (et `assets/<nom-de-la-note>/` pour les assets).
+- Ne jamais ouvrir, citer ni parcourir `10 Work/`, `40 Finance/`, `70 Personal/`, ni tout fichier qui ressemble à de l'administratif, de la famille, de la santé, des finances personnelles, des identifiants ou de la correspondance privée.
+- `30 Projects/` et `AIOS/` sont hors périmètre. Si l'utilisateur demande une note de projet, le dire clairement et s'arrêter, plutôt que d'élargir le périmètre.
+- Ne pas inventer de faits, de chiffres, de prix ou de mesures. Un ordre de grandeur doit être annoncé comme tel. Un point incertain se marque comme tel.
 
 ## Où classer la note
 
 Identifier le domaine existant (ne pas en créer sans demander) :
-- `20 Knowledge/<domaine>/01 À lire/` — veille, vidéo, article, note à lire (par défaut).
-- `20 Knowledge/<domaine>/02 Lu/` — notes déjà lues (seulement si demandé).
-- `30 Projects/<projet>/` — notes de projet (seulement si demandé).
+- `20 Knowledge/<domaine>/01 À lire/` — veille, vidéo, article, note à lire (par défaut). Créer `01 À lire/` s'il n'existe pas encore.
+- `20 Knowledge/<domaine>/02 Lu/` — notes déjà lues (seulement si demandé). Ne jamais y déplacer une note de soi-même.
+- Si une série structurée existe déjà (ex. `Agentic/`, `GenAI/`) : continuer la série (`A. …`, `B. …`) dans ce dossier, plutôt qu'une note isolée dans `01 À lire/`.
 
 Domaines courants : `AI Engineering/`, `Data Engineering/`, `Cloud Technos/`, `ML/`, `Maths/`, `Articles/`.
 
@@ -53,6 +58,7 @@ Avant de créer : `search_files` dans `20 Knowledge/` pour éviter un doublon et
 - Deux-points dans le titre → tiret dans le nom : `Prefill et decode : deux goulots` → `Prefill et decode - deux goulots.md`.
 - Pas de préfixe de date.
 - Kebab-case accepté pour sources anglaises (`guide-harness-agents.md`).
+- Les séries gardent la lettre : `A. Loops.md`, `B. Harness.md`.
 
 ## Frontmatter
 
@@ -76,6 +82,7 @@ source: "https://…"
 - `type` : `note`, `note-video`, `note-article`, `note-architecture`.
 - Tags hiérarchiques (`ia/llm/inference`, `ia/agents`).
 - `langue: fr` systématiquement.
+- Pour vidéo/article : on peut ajouter `date_publication` et `duree`. Pour `note-architecture` : optionnel `statut: decisions-validees`. Les nouvelles notes utilisent `author` (pas `auteur`).
 
 ## Structure de note
 
@@ -113,10 +120,12 @@ Le concret et les décisions d'abord. Tableaux comparatifs, formules LaTeX si n�
 ## Règles de style
 
 - Français soutenu, direct, pédagogique. Notes approfondies (12 à 40 ko typique).
-- Callouts principaux : `abstract`, `note`, `quote`, `info`, `warning`, `tip`, `success`.
+- Callouts : `> [!abstract]` en tête ; `> [!quote]` pour la source (vidéo, article) ; `> [!info]` pour complément hors source (sourcé) ; `> [!success]` pour décision ; `> [!warning]` pour piège important ; `> [!tip]` en fin.
 - Wikilinks `[[Titre exact]]` ou `[[B. Harness|harness]]`. Lier uniquement des notes existantes.
-- Pas de Mermaid ni d'ASCII art. Tableaux et formules LaTeX (`$$…$$`, `$…$`) encouragés.
+- Pas de Mermaid ni d'ASCII art. Si un schéma Excalidraw valide n'est pas tenable, s'abstenir et utiliser un tableau. Formules LaTeX (`$$…$$`, `$…$`) encouragées.
 - Pour vidéos : `## Executive Summary` en ouverture, sections avec timestamps `(00:57)`, callout `> [!quote] Dans la vidéo`.
+- Pour articles : récapitulatif dans l'ordre de l'article avec `> [!quote] Dans l'article`.
+- Pas de flash cards QCM sauf demande explicite.
 
 ## Assets et schémas
 
@@ -164,15 +173,19 @@ gh pr create --base main \
 - Pousser ou commiter sur `main`.
 - `git push --force` (sauf demande explicite).
 - Supprimer, renommer ou modifier une note existante (sauf demande explicite). Nouvelle note = nouveau fichier.
+- Modifier des fichiers hors de `20 Knowledge/` et `assets/<nom-de-la-note>/`.
 - Laisser un secret, jeton ou `.env` dans un commit/PR.
 
 Après `gh pr create`, renvoyer l'URL de la PR, la branche et le chemin de la note. Ne pas merger.
 
 ## Checklist
 
-- [ ] Périmètre autorisé, pas de contenu privé.
+- [ ] Uniquement `20 Knowledge/` + `assets/<nom-de-la-note>/`, rien de privé lu ni recopié.
 - [ ] Pas de doublon (recherche faite) ; wikilinks vers notes existantes.
 - [ ] Frontmatter complet (`title`, `author`, `date`, `tags`, `type`, `langue: fr`).
 - [ ] Nom de fichier aligné sur le titre (`:` → `-`).
+- [ ] Pas de Mermaid ni d'ASCII art ; pas de chiffre inventé.
 - [ ] Assets centralisés dans `assets/<nom-de-la-note>/`.
+- [ ] `git status` : aucun fichier hors de ces deux dossiers, aucun secret.
 - [ ] Branche `hermes/<slug>`, commit, PR vers `main`, pas de merge.
+- [ ] Piège : ne pas suivre les templates du vault (`templates/`) s'ils contredisent ce skill.
